@@ -292,8 +292,8 @@ We have used Google Firestore as our Database. The name of our project in the Fi
 
 ### `Design`
 
-<img src="https://github.com/monesa-git/RideChatApp/blob/master/Images/Previousrides.jpeg" width="200" height="395"><br>
-[Previous Rides](https://github.com/monesa-git/RideChatApp/blob/master/Images/Previousrides.jpeg)
+<img src="https://github.com/monesa-git/UnoGame/blob/master/Images/load_game_act.jpg" width="200" height="395"><br>
+[Start Game](https://github.com/monesa-git/UnoGame/blob/master/Images/load_game_act.jpg)
 
 As shown in the above screenshot link, this screen is for the users when they request to play the Uno game. This screen comes up when the user clicks on the Uno game button in the ChatRoom Activity. This screen consists of a Start button. Clicking on the Start button will send a request to all the users who are available in the Chat Room. 
 
