@@ -144,9 +144,10 @@ As shown in the above screenshot link, this section is for the users to see the 
 > * The user can go to the request ride activity by clicking on the car button. 
 > * The user can view a list of online users in that chatroom as shown in the image below.
 > * The user can click on the Uno game button to play Uno game with other players
+> * The user can click on the live location to share his live location to other users. 
 
-<img src="https://github.com/monesa-git/RideChatApp/blob/master/Images/ChatroomCar.jpeg" width="200" height="395"><br>
-[Current Viewers](https://github.com/monesa-git/RideChatApp/blob/master/Images/ChatroomCar.jpeg)
+<img src="https://github.com/monesa-git/UnoGame/blob/master/Images/shared_location_inChat.png" width="200" height="395"><br>
+[Current Viewers](https://github.com/monesa-git/UnoGame/blob/master/Images/shared_location_inChat.png)
 
 ### `Data Design`
 
@@ -161,6 +162,11 @@ As mentioned above the messages are stored in the Messages collection with a doc
 <img src="https://github.com/monesa-git/RideChatApp/blob/master/Images/MessageDetailsFirestore.png" width="600" height="395"><br>
 [ChatRoomMessagesFirestore](https://github.com/monesa-git/RideChatApp/blob/master/Images/MessageDetailsFirestore.png)
 
+Once the user presses the live location a message is sent to all the users in the chatroom. When any other user presses click to view my location then a new activity is opened up and the user can view the sent user location on the map. The screenshot below displays the shared location of the user.
+
+<img src="https://github.com/monesa-git/UnoGame/blob/master/Images/share_my_location.png" width="200" height="395"><br>
+[SharedLocation](https://github.com/monesa-git/UnoGame/blob/master/Images/share_my_location.png)
+ 
 
 5. ## **Request Ride Activity**
 
