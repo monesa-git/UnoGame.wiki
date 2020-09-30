@@ -322,14 +322,20 @@ discard cards: when the player throws a card, that card will be move to discard 
 game state: The following values are the game state
 1) REQUESTED - when a user request for the game the state of the game is REQUESTED. So the other users listening for the game state will get a notification if they see a REQUESTED state.
 2) IN_PROGRESS - When two players are playing the game then the state is IN_PROGRESS, which means the game is still going on.
+
 <img src="https://github.com/monesa-git/UnoGame/blob/master/Images/GameInProgressDesign.png" width="600" height="395"><br>
 [Player In Progress design](https://github.com/monesa-git/UnoGame/blob/master/Images/GameInProgressDesign.png)
+
 3) COMPLETED - If player 1 wins the game appropriate toast message is sent to the other player and the player 1 will update the game state as completed and the player 2 who is listening to this state will know that the player 1 has won and both the players will go back to the chat room activity page.
+
 <img src="https://github.com/monesa-git/UnoGame/blob/master/Images/GameCompletedDesign.png"><br>
 [Game Completed](https://github.com/monesa-git/UnoGame/blob/master/Images/GameCompletedDesign.png)
+
 4) PLAYER1_GAVEUP - If the payer 1 has given up then player 1 will update the firestore with game state of PLAYER1_GAVEUP and the player 2 who is listening to it will know that he/she has won the game. The game is now ended and both the players will go back to the chatRoom. This state can happen in two scenarios, one is when the player presses the back button and the game state changes or the player is not moving for 1 min and the game state changes.
+
 <img src="https://github.com/monesa-git/UnoGame/blob/master/Images/PlayerGaveUp.png" width="600" height="395"><br>
 [Player Gave Up design](https://github.com/monesa-git/UnoGame/blob/master/Images/PlayerGaveUp.png)
+
 5) PLAYER2_GAVEUP -  If the payer 2 has given up then player 2 will update the firestore with game state of PLAYER2_GAVEUP and the player 1 who is listening to it will know that he/she has won the game. The game is now ended and both the players will go back to the chatRoom.This state can happen in two scenarios, one is when the player presses the back button and the game state changes or the player is not moving for 1 min and the game state changes.
 player1_cards - The cards that are currently present with the player 1
 player1_id - The id of the player 1
@@ -409,12 +415,16 @@ Note: picking up a card will give the player 1 minute again.
 Note: if the player does not play his turn game will end showing game over because of inactivity.
 7.	Each player can only take one card from the deck per turn. 
 Exception: in the case of draw 4, 4 cards will be given to the user. If after taking a card still player does not have any playable card, the player can skip his turn.
+
 <img src="https://github.com/monesa-git/UnoGame/blob/master/Images/select_color_alert.jpg" width="200" height="395"><br>
 [Skip 4 color pic card](https://github.com/monesa-git/UnoGame/blob/master/Images/select_color_alert.jpg)
+
 8.	There are two special cards in-game:
 •	Skip card: it can be played if the color of the skip and the top card is the same or it can be played if there is a skip card on the top. Using skip will give the current player to skip the next player turn which in return will give the current player a new turn.
+
 <img src="https://github.com/monesa-git/UnoGame/blob/master/Images/skip_card_played.jpg" width="200" height="395"><be>
 [Skip card](https://github.com/monesa-git/UnoGame/blob/master/Images/skip_card_played.jpg)
+
 •	Draw-4: it can be played on any turn. Using this card will give the next player 4 new cards.
 9.	Any player to play all self-owned(in hand) cards will win.
 
