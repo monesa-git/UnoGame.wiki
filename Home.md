@@ -127,8 +127,8 @@ The current users will be saved in the above format. Once a user leaves the chat
 
 ### `Design`
 
-<img src="https://github.com/monesa-git/UnoGame/blob/master/Images/load_game_act.jpg" width="200" height="395"><br>
-[ChatRoomMessages](https://github.com/monesa-git/UnoGame/blob/master/Images/load_game_act.jpg)
+<img src="https://github.com/monesa-git/UnoGame/blob/master/Images/shared_location_inChat.png" width="200" height="395"><br>
+[ChatRoomMessages](https://github.com/monesa-git/UnoGame/blob/master/Images/shared_location_inChat.png.jpg)
 
 As shown in the above screenshot link, this section is for the users to see the messages, post a message, and see who is currently online and also like a message.
 
