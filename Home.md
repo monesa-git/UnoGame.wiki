@@ -332,20 +332,20 @@ plusfourcurrentcolor - This field saves the state of the card color when a +4 sp
 rejected players - The rejected players field stores the players who has rejected the request so that the player will no get request again and again.
 turn - turn indicates who has to play now.
 
-10. ## **Request Game Screen**
+10. ## **Response Game Screen**
 
 ### `Design`
 
 <img src="https://github.com/monesa-git/RideChatApp/blob/master/Images/Previousrides.jpeg" width="200" height="395"><br>
 [Previous Rides](https://github.com/monesa-git/RideChatApp/blob/master/Images/Previousrides.jpeg)
 
-As shown in the above screenshot link, this screen is for the users when they request to play the Uno game. This screen comes up when the user clicks on the Uno game button in the ChatRoom Activity. This screen consists of a Start button. Clicking on the Start button will send a request to all the users who are available in the Chat Room. 
+As shown in the above screenshot link, this screen is for the users who are currently online in a chatroom and the other player have requested the game. 
 
 ### `Implementation`
 
-1. The user can send a game request to the other users who are currently online in that chatroom by click on the Start Button.
-2. If no user has accepted the request within 30 seconds then the game is canceled and the requested user goes back to the Chat Room page.
-3. Clicking on the Start game, create a RequestGameCollection in the firestore with lots of fields which is explained in the data design.
+1. The user can click on yes to start a game with the requested player.
+2. The user can click on no to delete the request. Clicking on no will add the player in the rejected players so that when the player goes back to the chat room screen the request will not be shown again.
+3. If the user haven't pressed yes or no in the screen for 30 seconds, it will considered as rejected and the player will go back to the chatroom screen.
 
 ### `Data Design`
 
@@ -357,27 +357,55 @@ We have used Google Firestore as our Database. The name of our project in the Fi
 <img src="https://github.com/monesa-git/RideChatApp/blob/master/Images/reqridedesign.png" width="600" height="395"><br>
 [ChatRoomMessagesFirestore](https://github.com/monesa-git/RideChatApp/blob/master/Images/reqridedesign.png)
 
-Document ID : The document ID of the requested player user ID. As all the user id values are unique for each users we have taken the requested player id as our document ID.
-Deck Cards: Deck cards filed has all the cards available in the deck.
-discard cards: when the player throws a card, that card will be move to discard cards, so when the deck cards are empty then the discard cards will be shuffled and those cards are put into the Deck Cards.
-game state: The following values are the game state
-1) REQUESTED - when a user request for the game the state of the game is REQUESTED. So the other users listening for the game state will get a notification if they see a REQUESTED state.
-2) IN_PROGRESS - When two players are playing the game then the state is IN_PROGRESS, which means the game is still going on.
-3) COMPLETED - If player 1 wins the game appropriate toast message is sent to the other player and the player 1 will update the game state as completed and the player 2 who is listening to this state will know that the player 1 has won and both the players will go back to the chat room activity page.
-4) PLAYER1_GAVEUP - If the payer 1 has given up then player 1 will update the firestore with game state of PLAYER1_GAVEUP and the player 2 who is listening to it will know that he/she has won the game. The game is now ended and both the players will go back to the chatRoom. This state can happen in two scenarios, one is when the player presses the back button and the game state changes or the player is not moving for 1 min and the game state changes.
-5) PLAYER2_GAVEUP -  If the payer 2 has given up then player 2 will update the firestore with game state of PLAYER2_GAVEUP and the player 1 who is listening to it will know that he/she has won the game. The game is now ended and both the players will go back to the chatRoom.This state can happen in two scenarios, one is when the player presses the back button and the game state changes or the player is not moving for 1 min and the game state changes.
-player1_cards - The cards that are currently present with the player 1
-player1_id - The id of the player 1
-player1_name - The name of the player 1
-player2_cards - The cards that are currently present with the player 2
-player2_id - The id of the player 2
-player2_name - The name of the player 2
-plusfourcurrentcolor - This field saves the state of the card color when a +4 special card is thrown. When a player throws a +4 special card then the player is allowed to pick any color and say that from this state the card color will be yellow or red or green or blue no matter what the previous color was.
-rejected players - The rejected players field stores the players who has rejected the request so that the player will no get request again and again.
-turn - turn indicates who has to play now.
+Document ID, discard cards, game state, player1_cards, player1_id, player1_name, player2_cards, player2_id , player2_name, plusfourcurrentcolor,rejected players, turn are the fields in the firebase. Once the player accepts the all the details of the payer 2 will get updated in the firebase and the game state will be changed to IN_PROGRESS
 
+11. ## **Player1/2 Game Screen**
 
-9. ## **Users**
+### `Design`
+
+<img src="https://github.com/monesa-git/RideChatApp/blob/master/Images/Previousrides.jpeg" width="200" height="395"><br>
+[Previous Rides](https://github.com/monesa-git/RideChatApp/blob/master/Images/Previousrides.jpeg)
+
+As shown in the above screenshot link, this screen is for the players who are currently in the game. Only two players are allowed in the game
+
+### `Implementation`
+
+1. The players card are displayed in the bottom in the recycler view. The player should pick the appropriate card and then the other player turn begins.
+2. Each player has 1 min of the time to make their own move. If he/she did not play for a minute then the game will be done and the other player wins. If the time is less than 15 seconds then the text will be indicated in red card.
+3. The player turn is indicated with green text name. if it is player1's turn then the player 1 name is indicated in green text.
+4. The user has an option of give up by clicking on the back button of the app.
+5. The game is played in real time.
+
+### `Data Design`
+
+We have used Google Firestore as our Database. The name of our project in the Firestore is ChatApp.
+`Collection : ChatRoomList`
+`Document : Uno Game`
+`Collection : (Requested User Id)`
+
+<img src="https://github.com/monesa-git/RideChatApp/blob/master/Images/reqridedesign.png" width="600" height="395"><br>
+[ChatRoomMessagesFirestore](https://github.com/monesa-git/RideChatApp/blob/master/Images/reqridedesign.png)
+
+Document ID, discard cards, game state, player1_cards, player1_id, player1_name, player2_cards, player2_id , player2_name, plusfourcurrentcolor,rejected players, turn are the fields in the firebase. 
+
+Rules of the game:
+1.	Player 1 will be the user who pressed the start game and player 2 will be user who said yes to game request. 
+2.	From start of the game there will be a flipped card in middle, this will be top card for the first player, after that any last played card will be top card
+3.	Always player 1 will play first.
+4.	Player can only play a card with same color or same number.
+Exception: draw 4 can be played on any card, color or number does not matter.
+5.	If player does not have any playable card player needs to pick a card from the deck. If still player does not have any playable card, player can skip turn.
+Note: picking up a card will give player 1 minute again. 
+6.	Each player gets 1 minute to play his/her turn. There will be a countdown timer on the top.
+Note: if player does not play his turn game will end showing game over because of inactivity.
+7.	Each player can only take one card from deck per turn. 
+Exception: in case of draw 4, 4 cards will be given to user. If after taking a card still player does not have any playable card, player can skip his turn.
+8.	There are two special cards in game:
+•	Skip card: it can be played if color of skip and top card are same or it can be played if there is skip card on the top. Using skip will give current player to skip next player turn which in return will give current player new turn.
+•	Draw-4: it can be played on any turn. Using this card will give next player 4 new cards.
+9.	Any player to play all self-owned(in hand) card will win.
+
+12. ## **Users**
 
 ### `Design`
 
@@ -389,7 +417,7 @@ turn - turn indicates who has to play now.
 - on clicking any of the user name app will show information of that user.
 
 
-10. ## **My Profile**
+13. ## **My Profile**
 
 ### `Design`
 
@@ -407,7 +435,7 @@ turn - turn indicates who has to play now.
 - on clicking edit profile the app will update values in `Firebase Realtime Database`.
 - If a user also changes the profile image, the app will get the new bitmap of the profile image and store in `Firebase Storage`. After storing the image the app will get a downloadable URL of that image and add it to the `Firebase Realtime Database`.
 
-11. ## **External Links**
+14. ## **External Links**
 **_Source code_**
 https://github.com/monesa-git/RideChatApp/tree/master/ChatApp
 
